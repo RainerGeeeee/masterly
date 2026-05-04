@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masterly – Die Masterclass-App für Lehrkräfte</title>
+  <meta name="description" content="Masterly begleitet Lehrkräfte durch den Schulalltag. AI-Coach, echte menschliche Unterstützung, wissenschaftlich fundierte Inhalte – individualisiert auf deine Stärken.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --teal:#006b80;
+      --teal-light:#008fa3;
+      --teal-dark:#004d5c;
+      --orange:#E87722;
+      --orange-light:#f59b54;
+      --bg:#f7f6f4;
+      --surface:#ffffff;
+      --surface-2:#f0f4f5;
+      --text:#0f1419;
+      --muted:#5a6370;
+      --line:rgba(15,20,25,.07);
+      --shadow:0 20px 60px rgba(0,60,80,.07);
+      --shadow-lg:0 32px 80px rgba(0,60,80,.1);
+      --radius:24px;
+      --radius-sm:14px;
+      --ease:cubic-bezier(.16,1,.3,1);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+    /* ── Header ── */
+    .header{position:sticky;top:0;z-index:20;background:rgba(247,246,244,.84);backdrop-filter:blur(16px);border-bottom:1px solid rgba(15,20,25,.05)}
+    .header-inner{display:flex;justify-content:space-between;align-items:center;min-height:76px;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}
+    .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 60%,var(--orange) 100%);position:relative;box-shadow:var(--shadow);display:grid;place-items:center}
+    .mark svg{width:22px;height:22px;fill:#fff}
+    .brand-copy small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .brand-copy span{font-size:15px;letter-spacing:-.02em}
+    .top-cta{display:flex;align-items:center;gap:10px}
+    .ghost{padding:11px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;background:#fff;cursor:pointer;transition:all .2s var(--ease)}
+    .ghost:hover{border-color:var(--teal);color:var(--teal)}
+    .primary{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--teal);color:#fff;font-size:13px;font-weight:800;box-shadow:0 10px 30px rgba(0,107,128,.22);cursor:pointer;transition:all .25s var(--ease)}
+    .primary:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 14px 36px rgba(0,107,128,.28)}
+    .primary-orange{background:var(--orange);box-shadow:0 10px 30px rgba(232,119,34,.22)}
+    .primary-orange:hover{background:#d06a1e;box-shadow:0 14px 36px rgba(232,119,34,.28)}
+
+    /* ── Hero ── */
+    .hero{padding:56px 0 28px}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+    .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+    h1{font-size:clamp(38px,6.5vw,76px);line-height:.94;letter-spacing:-.05em;max-width:14ch}
+    h1 em{font-style:normal;color:var(--teal)}
+    .hero p{margin-top:18px;font-size:18px;line-height:1.6;color:var(--muted);max-width:52ch}
+    .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px;align-items:center}
+    .store-badge{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;border-radius:16px;padding:12px 18px;min-height:58px;box-shadow:var(--shadow);transition:all .25s var(--ease)}
+    .store-badge:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+    .store-badge small{display:block;font-size:11px;opacity:.74;line-height:1}
+    .store-badge strong{display:block;font-size:18px;line-height:1.1;letter-spacing:-.02em}
+    .store-badge svg{width:28px;height:28px;flex:0 0 28px}
+    .secondary-link{display:inline-flex;align-items:center;gap:4px;padding:0 8px;font-size:14px;font-weight:700;color:var(--teal);transition:color .2s}
+    .secondary-link:hover{color:var(--teal-dark)}
+    .secondary-link svg{width:16px;height:16px}
+
+    /* Phone Mockup */
+    .phone-stage{position:relative;padding:20px 0 12px}
+    .glow{position:absolute;inset:14% 10% auto 10%;height:60%;background:radial-gradient(circle at center, rgba(0,107,128,.16), rgba(0,107,128,0) 70%);filter:blur(24px)}
+    .phone{position:relative;width:min(100%,380px);margin-left:auto;background:#111;border-radius:42px;padding:14px;box-shadow:0 32px 80px rgba(0,0,0,.18)}
+    .phone:before{content:'';display:block;width:34%;height:28px;background:#000;border-radius:0 0 18px 18px;margin:0 auto 6px}
+    .screen{background:#fbfbfa;border-radius:30px;overflow:hidden;min-height:640px}
+    .screen-home{padding:24px 18px 12px}
+    .screen-greeting small{font-size:12px;font-weight:700;color:var(--teal)}
+    .screen-greeting h3{font-size:26px;letter-spacing:-.03em;margin-top:2px}
+    .screen-greeting p{margin-top:4px;color:var(--muted);font-size:13px}
+
+    .screen-progress{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;align-items:center;gap:14px}
+    .screen-ring{width:56px;height:56px;flex:0 0 56px;position:relative}
+    .screen-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+    .screen-ring .label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .screen-ring .label strong{font-size:14px;letter-spacing:-.02em;line-height:1}
+    .screen-ring .label span{font-size:8px;color:var(--muted);font-weight:600;margin-top:1px}
+    .screen-progress-text h4{font-size:13px;font-weight:700;letter-spacing:-.01em}
+    .screen-progress-text p{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.4}
+    .tutorials-link{display:flex;align-items:center;gap:4px;margin-top:6px;font-size:10px;font-weight:800;color:var(--teal)}
+    .tutorials-link svg{width:10px;height:10px}
+
+    .screen-impuls{margin-top:12px;background:linear-gradient(135deg,var(--teal) 0%,var(--teal-light) 60%,var(--orange) 100%);border-radius:16px;padding:16px}
+    .screen-impuls small{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55)}
+    .screen-impuls p{margin-top:8px;color:#fff;font-size:13px;font-weight:500;line-height:1.5}
+
+    .screen-mood{margin-top:14px}
+    .screen-mood p{font-size:12px;font-weight:700;margin-bottom:10px}
+    .mood-dots{display:flex;gap:10px;justify-content:space-between}
+    .mood-dot{width:32px;height:32px;border-radius:50%}
+
+    .screen-toni{margin-top:14px;background:linear-gradient(135deg,#fff9f5 0%,#fff3ec 100%);border:1.5px solid rgba(232,119,34,.2);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px}
+    .toni-avatar{width:36px;height:36px;border-radius:50%;background:var(--teal);display:grid;place-items:center;flex:0 0 36px}
+    .toni-avatar svg{width:16px;height:16px;fill:#fff}
+    .screen-toni h4{font-size:12px;font-weight:700}
+    .screen-toni p{font-size:10px;color:var(--muted);margin-top:1px}
+
+    /* ── Proof Stats ── */
+    .proof{padding:18px 0 50px}
+    .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .proof-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .proof-card small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+    .proof-card strong{display:block;margin-top:8px;font-size:28px;letter-spacing:-.04em}
+    .proof-card strong em{font-style:normal;color:var(--teal)}
+    .proof-card p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.55}
+
+    /* ── Sections ── */
+    .section{padding:28px 0}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+    .section-head h2{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:.98;max-width:14ch}
+    .section-head p{font-size:15px;line-height:1.55;color:var(--muted);max-width:52ch}
+
+    /* Features Grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .feat-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);transition:all .3s var(--ease)}
+    .feat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+    .feat-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px}
+    .feat-icon svg{width:22px;height:22px}
+    .feat-icon.teal{background:rgba(0,107,128,.08);color:var(--teal)}
+    .feat-icon.orange{background:rgba(232,119,34,.08);color:var(--orange)}
+    .feat-icon.dark{background:rgba(15,20,25,.06);color:var(--text)}
+    .feat-card h3{font-size:20px;letter-spacing:-.03em}
+    .feat-card p{margin-top:10px;font-size:14px;line-height:1.55;color:var(--muted)}
+
+    /* Shots / visual section */
+    .shots{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+    .shot-main,.shot-side{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}
+    .shot-main .img{aspect-ratio:16/10;background:var(--surface-2) center/cover no-repeat}
+    .shot-side .img-top{aspect-ratio:16/10;background:var(--surface-2) center/cover no-repeat}
+    .shot-side .img-bottom{aspect-ratio:16/10;background:var(--surface-2) center/cover no-repeat;border-top:1px solid var(--line)}
+    .shot-copy{padding:20px}
+    .shot-copy strong{display:block;font-size:18px;letter-spacing:-.02em}
+    .shot-copy p{margin-top:8px;color:var(--muted);font-size:14px;line-height:1.55}
+
+    /* Benefits */
+    .benefits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .benefit{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;transition:all .3s var(--ease)}
+    .benefit:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .benefit .num{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:.06em;text-transform:uppercase}
+    .benefit h3{margin-top:10px;font-size:18px;letter-spacing:-.03em}
+    .benefit p{margin-top:8px;font-size:14px;line-height:1.5;color:var(--muted)}
+
+    /* Testimonial */
+    .testimonial-section{padding:40px 0}
+    .testimonial-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:var(--shadow);max-width:800px;margin:0 auto;text-align:center}
+    .testimonial-card blockquote{font-size:clamp(18px,2.5vw,24px);font-weight:600;line-height:1.45;letter-spacing:-.02em;color:var(--text)}
+    .testimonial-card cite{display:block;margin-top:18px;font-size:14px;font-weight:700;font-style:normal;color:var(--muted)}
+    .testimonial-card cite strong{color:var(--text)}
+
+    /* Pricing CTA */
+    .pricing-btn{display:inline-flex;align-items:center;gap:14px;background:var(--teal);color:#fff;border:none;border-radius:18px;padding:18px 32px;font-size:17px;font-weight:800;letter-spacing:-.02em;cursor:pointer;box-shadow:0 12px 40px rgba(0,107,128,.28);transition:all .3s var(--ease);font-family:inherit;text-decoration:none}
+    .pricing-btn:hover{background:var(--teal-dark);transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,107,128,.35)}
+    .pricing-btn .price-tag{display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid rgba(255,255,255,.25);padding-left:14px}
+    .pricing-btn .price-tag strong{font-size:22px;letter-spacing:-.03em;line-height:1}
+    .pricing-btn .price-tag small{font-size:11px;opacity:.75;font-weight:500;margin-top:2px}
+    .pricing-note{margin-top:10px;font-size:12px;color:var(--muted)}
+
+    /* Adaptive Evolution Section */
+    .evolution{padding:28px 0 8px}
+    .evo-track{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+    .evo-track::before{content:'';position:absolute;top:35px;left:12%;right:12%;height:3px;background:linear-gradient(90deg,var(--teal),var(--teal-light),var(--orange));border-radius:3px;z-index:0}
+    .evo-step{text-align:center;position:relative;z-index:1}
+    .evo-dot{width:70px;height:70px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:#fff;border:3px solid var(--line);box-shadow:var(--shadow);transition:all .4s var(--ease)}
+    .evo-step:nth-child(1) .evo-dot{border-color:var(--teal);background:rgba(0,107,128,.06)}
+    .evo-step:nth-child(2) .evo-dot{border-color:var(--teal-light);background:rgba(0,143,163,.06)}
+    .evo-step:nth-child(3) .evo-dot{border-color:var(--orange);background:rgba(232,119,34,.06)}
+    .evo-dot svg{width:28px;height:28px}
+    .evo-step h4{font-size:18px;letter-spacing:-.03em}
+    .evo-step p{margin-top:6px;font-size:13px;line-height:1.5;color:var(--muted);max-width:260px;margin-left:auto;margin-right:auto}
+    .evo-tagline{text-align:center;margin-top:28px;font-size:16px;font-weight:600;color:var(--text);letter-spacing:-.01em;line-height:1.55}
+    .evo-tagline em{font-style:normal;color:var(--teal)}
+
+    /* CTA Panel */
+    .cta-panel{padding:34px 0 70px}
+    .cta-box{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;box-shadow:var(--shadow)}
+    .cta-box h2{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:.95;max-width:14ch}
+    .cta-box p{margin-top:14px;font-size:15px;line-height:1.55;color:var(--muted);max-width:52ch}
+    .cta-aside{background:linear-gradient(180deg,#f2f8f9,#e8f2f4);border:1px solid rgba(0,107,128,.08);border-radius:22px;padding:22px}
+    .mini-list{display:grid;gap:10px}
+    .mini-item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid rgba(0,107,128,.08);font-size:14px}
+    .mini-item:last-child{border-bottom:0}
+    .mini-item strong{font-size:14px;color:var(--teal)}
+
+    /* Trust Seal */
+    .trust-seal{padding:32px 0 16px}
+    .trust-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:36px 40px;box-shadow:var(--shadow);display:flex;align-items:center;gap:32px;position:relative;overflow:hidden}
+    .trust-card::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:linear-gradient(180deg,var(--teal),var(--teal-light))}
+    .trust-shield{width:80px;height:80px;flex:0 0 80px;border-radius:20px;background:linear-gradient(135deg,rgba(0,107,128,.06),rgba(0,107,128,.12));display:grid;place-items:center;border:2px solid rgba(0,107,128,.12)}
+    .trust-shield svg{width:40px;height:40px;color:var(--teal)}
+    .trust-content h3{font-size:22px;letter-spacing:-.03em;margin-bottom:8px}
+    .trust-content p{font-size:15px;line-height:1.6;color:var(--muted);max-width:64ch}
+    .trust-badges{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+    .trust-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(0,107,128,.06);border:1px solid rgba(0,107,128,.1);font-size:12px;font-weight:700;color:var(--teal)}
+    .trust-badge svg{width:14px;height:14px}
+    @media (max-width:680px){.trust-card{flex-direction:column;text-align:center;gap:20px;padding:28px 24px}.trust-badges{justify-content:center}}
+
+    /* Footer */
+    .footer{padding:0 0 32px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .footer p{font-size:12px;color:var(--muted);line-height:1.5}
+    .footer-links{display:flex;gap:16px}
+    .footer-links a{font-size:12px;font-weight:600;color:var(--muted)}
+    .footer-links a:hover{color:var(--teal)}
+
+    /* ── Responsive ── */
+    @media (max-width: 980px){
+      .hero-grid,.shots,.cta-box{grid-template-columns:1fr}
+      .features,.proof-grid,.benefits{grid-template-columns:1fr 1fr}
+      .phone{margin:0 auto}
+      .section-head{flex-direction:column;align-items:start}
+    }
+    @media (max-width: 680px){
+      .wrap{padding:0 16px}
+      .top-cta .ghost{display:none}
+      .features,.proof-grid,.benefits{grid-template-columns:1fr}
+      .header-inner{min-height:68px}
+      .hero{padding-top:34px}
+      .hero p{font-size:16px}
+      .cta-row{align-items:stretch}
+      .store-badge{width:100%;justify-content:center}
+      .testimonial-card{padding:24px}
+    }
+
+    /* ── Animations ── */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-up.animate{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
+      .fade-up.animate.visible{opacity:1;transform:translateY(0)}
+    }
+  </style>
+</head>
+<body>
+  <!-- ─── Header ─── -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 26 L10 6 L16 18 L22 6 L28 26" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.9"/>
+            <circle cx="16" cy="18" r="2.5" fill="hsl(25,82%,53%)" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <small>Masterclass für Lehrkräfte</small>
+          <span>Masterly</span>
+        </div>
+      </div>
+      <div class="top-cta">
+        <a class="ghost" href="#features">Features</a>
+        <a class="primary" href="#download">6,95 € / Monat</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ─── Hero ─── -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Masterclass-App für Lehrkräfte</div>
+          <h1>Meistere deinen <em>Schulalltag.</em></h1>
+          <p>Masterly stärkt dich dort, wo es zählt: im täglichen Unterricht, in schwierigen Situationen und in deiner persönlichen Entwicklung. Mit AI-Coach, echten Menschen an deiner Seite und wissenschaftlich fundierten Inhalten.</p>
+          <div class="cta-row" id="download" style="align-items:flex-start;flex-direction:column;gap:8px">
+            <a class="pricing-btn" href="#">
+              Jetzt testen
+              <span class="price-tag">
+                <strong>6,95 €</strong>
+                <small>pro Monat</small>
+              </span>
+            </a>
+            <p class="pricing-note">Monatlich kündbar · Jederzeit flexibel</p>
+          </div>
+        </div>
+
+        <!-- Phone Mockup showing Masterly Home screen -->
+        <div class="phone-stage">
+          <div class="glow"></div>
+          <div class="phone">
+            <div class="screen">
+              <div class="screen-home">
+                <div class="screen-greeting">
+                  <small>Schönen Tag</small>
+                  <h3>Hey Claudi</h3>
+                  <p style="color:var(--muted);font-size:12px;margin-top:2px">Schön, dass du da bist.</p>
+                </div>
+
+                <!-- Progress Ring -->
+                <div class="screen-progress">
+                  <div class="screen-ring">
+                    <svg viewBox="0 0 56 56">
+                      <circle cx="28" cy="28" r="22" fill="none" stroke="#e8eff1" stroke-width="5"/>
+                      <circle cx="28" cy="28" r="22" fill="none" stroke="url(#grad1)" stroke-width="5" stroke-linecap="round"
+                        stroke-dasharray="85.7 138.2" />
+                      <defs>
+                        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#006b80"/>
+                          <stop offset="100%" stop-color="#E87722"/>
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <div class="label">
+                      <strong>62%</strong>
+                      <span>Level</span>
+                    </div>
+                  </div>
+                  <div class="screen-progress-text">
+                    <h4>Dein Schulalltag-Programm</h4>
+                    <p>3 von 8 Modulen abgeschlossen</p>
+                    <div class="tutorials-link">
+                      <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 3.5A1.5 1.5 0 013.5 2h2A1.5 1.5 0 017 3.5v2A1.5 1.5 0 015.5 7h-2A1.5 1.5 0 012 5.5v-2zM9 3.5A1.5 1.5 0 0110.5 2h2A1.5 1.5 0 0114 3.5v2A1.5 1.5 0 0112.5 7h-2A1.5 1.5 0 019 5.5v-2z"/></svg>
+                      Weiter lernen
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tages-Impuls -->
+                <div class="screen-impuls">
+                  <small>Deine Stärke heute</small>
+                  <p>Deine Stärke ist Tiefe. Nimm dir heute einen Moment, um wirklich zuzuhören.</p>
+                </div>
+
+                <!-- Mood Check -->
+                <div class="screen-mood">
+                  <p>Wie geht's dir heute?</p>
+                  <div class="mood-dots">
+                    <div class="mood-dot" style="background:#22c55e"></div>
+                    <div class="mood-dot" style="background:#a3e635"></div>
+                    <div class="mood-dot" style="background:#facc15"></div>
+                    <div class="mood-dot" style="background:#fb923c"></div>
+                    <div class="mood-dot" style="background:#f87171"></div>
+                  </div>
+                </div>
+
+                <!-- Toni CTA -->
+                <div class="screen-toni">
+                  <div class="toni-avatar">
+                    <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2zm-3 12H7v-2h10v2zm0-3H7V9h10v2zm0-3H7V6h10v2z"/></svg>
+                  </div>
+                  <div>
+                    <h4>Mit Toni sprechen</h4>
+                    <p>Dein persönlicher Begleiter ist da</p>
+                  </div>
+                </div>
+
+                <!-- Qualitätsversprechen Mini -->
+                <div style="margin-top:12px;background:linear-gradient(135deg,#006b80,#008fa3);border-radius:14px;padding:12px;color:white">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+                    <div style="width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.15);display:grid;place-items:center">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:11px;height:11px"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div style="font-size:10px;font-weight:700">Qualitätsversprechen</div>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:4px">
+                    <span style="font-size:7px;background:rgba(255,255,255,.15);padding:2px 6px;border-radius:8px">📊 Hattie</span>
+                    <span style="font-size:7px;background:rgba(255,255,255,.15);padding:2px 6px;border-radius:8px">🧠 Damm</span>
+                    <span style="font-size:7px;background:rgba(255,255,255,.15);padding:2px 6px;border-radius:8px">🔬 Bauer</span>
+                    <span style="font-size:7px;background:rgba(255,255,255,.15);padding:2px 6px;border-radius:8px">📚 Klaffke</span>
+                  </div>
+                </div>
+
+                <!-- Kalender Vorschau -->
+                <div style="margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px">
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                    <div style="width:24px;height:24px;border-radius:8px;background:rgba(0,107,128,.08);display:grid;place-items:center">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div>
+                      <div style="font-size:11px;font-weight:700">Deine Woche 40</div>
+                      <div style="font-size:9px;color:var(--muted)">7.–11. Oktober</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:4px">
+                    <div style="flex:1;text-align:center"><div style="font-size:8px;color:var(--muted);margin-bottom:3px">Mo</div><div style="height:16px;background:#f0f4f5;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end"><div style="width:100%;height:30%;background:#f87171;border-radius:2px;opacity:.7"></div></div></div>
+                    <div style="flex:1;text-align:center"><div style="font-size:8px;color:var(--muted);margin-bottom:3px">Di</div><div style="height:16px;background:#f0f4f5;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end"><div style="width:100%;height:60%;background:#facc15;border-radius:2px;opacity:.7"></div></div></div>
+                    <div style="flex:1;text-align:center"><div style="font-size:8px;color:var(--muted);margin-bottom:3px">Mi</div><div style="height:16px;background:#f0f4f5;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end"><div style="width:100%;height:70%;background:#22c55e;border-radius:2px;opacity:.7"></div></div></div>
+                    <div style="flex:1;text-align:center"><div style="font-size:8px;color:var(--muted);margin-bottom:3px">Do</div><div style="height:16px;background:#f0f4f5;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end"><div style="width:100%;height:50%;background:#facc15;border-radius:2px;opacity:.7"></div></div></div>
+                    <div style="flex:1;text-align:center"><div style="font-size:8px;color:var(--muted);margin-bottom:3px">Fr</div><div style="height:16px;background:#f0f4f5;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end"><div style="width:100%;height:50%;background:#60a5fa;border-radius:2px;opacity:.7"></div></div></div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:4px;margin-top:6px">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><polyline points="13 17 18 12 13 7"/><polyline points="6 17 11 12 6 7"/></svg>
+                    <span style="font-size:8px;color:var(--muted)">Ø Energie 5.2 · Mittwoch ist dein stärkster Tag</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Nav Mockup -->
+                <div style="margin-top:14px;display:flex;align-items:flex-end;justify-content:space-around;padding:6px 0 2px;border-top:1px solid var(--line)">
+                  <div style="text-align:center;flex:1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                    <div style="font-size:7px;font-weight:700;color:var(--teal);margin-top:1px">Home</div>
+                  </div>
+                  <div style="text-align:center;flex:1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                    <div style="font-size:7px;color:#999;margin-top:1px">Learn</div>
+                  </div>
+                  <div style="text-align:center;flex:1;margin-top:-10px">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:grid;place-items:center;margin:0 auto;box-shadow:0 4px 12px rgba(0,107,128,.25)">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    </div>
+                    <div style="font-size:7px;font-weight:700;color:var(--teal);margin-top:2px">Kalender</div>
+                  </div>
+                  <div style="text-align:center;flex:1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+                    <div style="font-size:7px;color:#999;margin-top:1px">Toni</div>
+                  </div>
+                  <div style="text-align:center;flex:1">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                    <div style="font-size:7px;color:#999;margin-top:1px">Entdecken</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Proof Stats ─── -->
+    <section class="proof">
+      <div class="wrap proof-grid">
+        <div class="proof-card fade-up">
+          <small>Individuell</small>
+          <strong><em>Dein</em> Stärkenprofil</strong>
+          <p>Dein Persönlichkeitstyp bestimmt deinen Weg. Masterly baut auf deinen Stärken auf – ein Lehrerleben lang.</p>
+        </div>
+        <div class="proof-card fade-up">
+          <small>Fundiert</small>
+          <strong><em>100%</em> Qualität</strong>
+          <p>Wissenschaftlich fundierte Inhalte, geprüft von erfahrenen Pädagog:innen und Bildungsforscher:innen.</p>
+        </div>
+        <div class="proof-card fade-up">
+          <small>Echt</small>
+          <strong>AI <em>&</em> Mensch</strong>
+          <p>AI-Coach Toni für den Alltag – plus echte menschliche Coaches, Seminare und Peer-Sessions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Features ─── -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Alles für deinen Schulalltag.</h2>
+          <p>Masterly ist keine weitere Fortbildungs-App. Es ist dein persönlicher Begleiter – für die Fähigkeiten, Herausforderungen und Themen, die deinen Lehreralltag wirklich ausmachen.</p>
+        </div>
+        <div class="features">
+          <article class="feat-card fade-up">
+            <div class="feat-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>Dein Stärkenprofil</h3>
+            <p>Basierend auf deinem Persönlichkeitstyp. Masterly erkennt deine individuellen Stärken und baut darauf auf – ein ganzes Berufsleben lang.</p>
+          </article>
+          <article class="feat-card fade-up">
+            <div class="feat-icon orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+            </div>
+            <h3>AI-Coach Toni</h3>
+            <p>Dein persönlicher Begleiter für den Schulalltag – trainiert auf Beziehungsarbeit und Schemapädagogik. Wahlweise auch als Tina. Direkt, warm, auf Augenhöhe.</p>
+          </article>
+          <article class="feat-card fade-up">
+            <div class="feat-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+            </div>
+            <h3>Masterclasses</h3>
+            <p>Praxisnahe Module zu Beziehungsarbeit, Klassenführung, Elternkommunikation und innerer Haltung. Wissenschaftlich fundiert, illustriert, in deinem Tempo.</p>
+          </article>
+          <article class="feat-card fade-up">
+            <div class="feat-icon dark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3>Echte Menschen</h3>
+            <p>Bei besonderen Herausforderungen: echte Coaches, Live-Seminare und Peer-Sessions mit anderen Lehrkräften. AI und Mensch – gemeinsam für dich.</p>
+          </article>
+          <article class="feat-card fade-up">
+            <div class="feat-icon orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Social Media Radar</h3>
+            <p>Was bewegt deine Schüler:innen? Virale Trends, problematische Dynamiken und pädagogische Einordnung – damit du im Gespräch bleibst.</p>
+          </article>
+          <article class="feat-card fade-up">
+            <div class="feat-icon teal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Schulwochen-Kalender</h3>
+            <p>Dein Energie-Check für die Woche. Masterly zeigt, wie es dir geht, erkennt Muster und hilft dir, deine Kräfte besser einzuteilen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Visual Showcase ─── -->
+    <section class="section" id="beispiele">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>So fühlt sich Unterstützung an.</h2>
+          <p>Masterly verbindet die persönliche Nähe eines echten Begleiters mit dem wissenschaftlichen Fundament aktueller Bildungsforschung.</p>
+        </div>
+        <div class="shots">
+          <article class="shot-main fade-up">
+            <div class="img" id="img-coach" style="background:url('feature-coach.jpg') center/cover no-repeat"></div>
+            <div class="shot-copy">
+              <strong>Dein Begleiter im Schulalltag</strong>
+              <p>Toni versteht deinen Alltag. Ob Unterrichtsplanung, schwierige Elterngespräche oder innere Haltung – immer durch die Beziehungsarbeit-Linse.</p>
+            </div>
+          </article>
+          <article class="shot-side fade-up">
+            <div class="img-top" style="background:url('feature-growth.jpg') center/cover no-repeat"></div>
+            <div class="shot-copy">
+              <strong>Stärken entdecken & ausbauen</strong>
+              <p>Masterly baut auf deinen individuellen Stärken auf und begleitet dich dabei, den Schulalltag souverän zu meistern.</p>
+            </div>
+            <div class="img-bottom" style="background:url('hero.jpg') center/cover no-repeat"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Benefits ─── -->
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Warum Masterly.</h2>
+          <p>Entwickelt mit dem Anspruch, Lehrkräfte im Schulalltag wirklich zu unterstützen. Wissenschaft trifft auf echte Begleitung.</p>
+        </div>
+        <div class="benefits">
+          <article class="benefit fade-up">
+            <div class="num">01</div>
+            <h3>Schulalltag first</h3>
+            <p>Im Zentrum steht dein täglicher Unterricht – mit allen Fähigkeiten, Sorgen und Herausforderungen rund um das Lehrersein.</p>
+          </article>
+          <article class="benefit fade-up">
+            <div class="num">02</div>
+            <h3>Stärkenbasiert</h3>
+            <p>Kein One-Size-Fits-All. Dein Persönlichkeitstyp und deine individuellen Stärken bestimmen, wie Masterly dich begleitet.</p>
+          </article>
+          <article class="benefit fade-up">
+            <div class="num">03</div>
+            <h3>Qualitätsversprechen</h3>
+            <p>Wissenschaftlich fundiert und experten-geprüft: Hattie, Joachim Bauer, Schemapädagogik und aktuelle Bildungsforschung.</p>
+          </article>
+          <article class="benefit fade-up">
+            <div class="num">04</div>
+            <h3>AI & echte Menschen</h3>
+            <p>AI-Coach für den Alltag, echte Coaches für die besonderen Momente. Seminare, Peer-Sessions und 1:1-Begleitung – wenn du sie brauchst.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Testimonial ─── -->
+    <section class="testimonial-section">
+      <div class="wrap">
+        <div class="testimonial-card fade-up">
+          <blockquote>„Ich habe zum ersten Mal das Gefühl, dass eine App versteht, was mich als Lehrerin wirklich beschäftigt. Toni ist kein Chatbot – das ist ein Coach, der meine Situation kennt."</blockquote>
+          <cite><strong>Claudi, 36</strong> · Gymnasiallehrerin · Deutsch &amp; Geschichte · 8 Jahre Berufserfahrung</cite>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Qualitätsversprechen ─── -->
+    <section class="trust-seal" style="padding-top:0">
+      <div class="wrap">
+        <div class="trust-card fade-up" style="background:linear-gradient(135deg, #006b80 0%, #008fa3 60%, #00697e 100%);border:none;color:white">
+          <div class="trust-shield" style="background:rgba(255,255,255,0.15);color:white">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <div class="trust-content">
+            <h3 style="color:white">Qualitätsversprechen</h3>
+            <p style="color:rgba(255,255,255,0.85)">Alle Inhalte basieren auf aktueller Bildungsforschung und werden von erfahrenen Pädagog:innen und Wissenschaftler:innen kuratiert. Unser Anspruch: Nur was wirklich fundiert ist, kommt in die App.</p>
+            <div class="trust-badges">
+              <span class="trust-badge" style="background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.2)">
+                📊 Hattie-Studie
+              </span>
+              <span class="trust-badge" style="background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.2)">
+                🧠 Schemapädagogik (Damm)
+              </span>
+              <span class="trust-badge" style="background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.2)">
+                🔬 Neurobiologie (Bauer)
+              </span>
+              <span class="trust-badge" style="background:rgba(255,255,255,0.12);color:white;border-color:rgba(255,255,255,0.2)">
+                📚 Klassenführung (Klaffke)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Adaptive Evolution ─── -->
+    <section class="evolution">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Je mehr du Masterly nutzt, desto besser wird&nbsp;es.</h2>
+          <p>Masterly lernt mit dir. Vom ersten Tag an passt sich die App deinem Schulalltag an — und wird mit der Zeit immer passender, relevanter und vorausschauender.</p>
+        </div>
+        <div class="evo-track">
+          <div class="evo-step fade-up">
+            <div class="evo-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h4>Dein Stärkenprofil</h4>
+            <p>Ab Tag 1 kennt Masterly deinen Persönlichkeitstyp, deine Stärken und deinen Schulalltag.</p>
+          </div>
+          <div class="evo-step fade-up">
+            <div class="evo-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h4>Adaptiv</h4>
+            <p>Mit jeder Nutzung versteht Masterly besser, was du brauchst — und passt Impulse, Coaching und Module an.</p>
+          </div>
+          <div class="evo-step fade-up">
+            <div class="evo-dot">
+              <svg viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h4>Vorausschauend</h4>
+            <p>Masterly erkennt Muster in deinem Schulalltag — und unterstützt dich frühzeitig, bevor es schwierig wird.</p>
+          </div>
+        </div>
+        <p class="evo-tagline">Je mehr du Masterly nutzt, <em>desto souveräner meisterst du</em> deinen Schulalltag.</p>
+      </div>
+    </section>
+
+    <!-- ─── Datensicherheit Gütesiegel ─── -->
+    <section class="trust-seal">
+      <div class="wrap">
+        <div class="trust-card fade-up">
+          <div class="trust-shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <polyline points="9 12 11 14 15 10"/>
+            </svg>
+          </div>
+          <div class="trust-content">
+            <h3>Datensicherheit & 100% Anonymität</h3>
+            <p>Deine persönlichen Daten, Coaching-Gespräche und Entwicklungsdaten bleiben ausschließlich bei dir. Masterly speichert keine personenbezogenen Daten auf externen Servern, gibt nichts an Dritte weiter und erstellt keine Profile für Werbezwecke. Deine Schule, dein Dienstherr und niemand sonst erhält Einblick.</p>
+            <div class="trust-badges">
+              <span class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                Ende-zu-Ende verschlüsselt
+              </span>
+              <span class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                DSGVO-konform
+              </span>
+              <span class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                Kein Tracking
+              </span>
+              <span class="trust-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                100% Anonym
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Final CTA ─── -->
+    <section class="cta-panel">
+      <div class="wrap cta-box">
+        <div>
+          <h2>Bereit für deinen Schulalltag?</h2>
+          <p>Masterly verbindet AI-Coach, echte menschliche Begleitung und wissenschaftliches Fundament. Für Lehrkräfte, die ihren Alltag meistern wollen – mit Stärke und Unterstützung.</p>
+          <div class="cta-row" style="flex-direction:column;align-items:flex-start;gap:8px">
+            <a class="pricing-btn" href="#">
+              Jetzt testen
+              <span class="price-tag">
+                <strong>6,95 €</strong>
+                <small>pro Monat</small>
+              </span>
+            </a>
+            <p class="pricing-note">Monatlich kündbar · Keine versteckten Kosten · Jederzeit flexibel</p>
+          </div>
+        </div>
+        <aside class="cta-aside">
+          <div class="mini-list">
+            <div class="mini-item"><span>Profil</span><strong>Dein Stärkenprofil</strong></div>
+            <div class="mini-item"><span>Coach</span><strong>Toni/Tina – AI-Begleiter</strong></div>
+            <div class="mini-item"><span>Menschen</span><strong>Echte Coaches & Seminare</strong></div>
+            <div class="mini-item"><span>Entdecken</span><strong>Masterclasses & Tools</strong></div>
+            <div class="mini-item"><span>Qualität</span><strong>Wissenschaftlich fundiert</strong></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>&copy; 2026 Masterly – Die Masterclass-App für Lehrkräfte.</p>
+      <div class="footer-links">
+        <a href="#">Datenschutz</a>
+        <a href="#">Impressum</a>
+        <a href="#">Kontakt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for fade-up animations
+    // Add 'animate' class first so content is visible by default
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => {
+      el.classList.add('animate');
+      observer.observe(el);
+    });
+  </script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  var scrollRaf=0;
+  function emitScroll(){
+    scrollRaf=0;
+    var x=window.scrollX||window.pageXOffset||0;
+    var y=window.scrollY||window.pageYOffset||0;
+    window.parent.postMessage({type:'INLINE_EDIT_SCROLL',scrollX:x,scrollY:y},'*');
+  }
+  window.addEventListener('scroll',function(){
+    if(scrollRaf)return;
+    scrollRaf=requestAnimationFrame(emitScroll);
+  },{passive:true,capture:true});
+  emitScroll();
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
